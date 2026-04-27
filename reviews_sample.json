@@ -1,0 +1,161 @@
+{
+  "product": {
+    "id": "MZ-12345",
+    "name": "Chicco Bravo Trio Travel System",
+    "category": "Strollers & Travel Systems",
+    "price_aed": 1299,
+    "brand": "Chicco"
+  },
+  "reviews": [
+    {
+      "id": "r001",
+      "rating": 5,
+      "title": "Best stroller I've ever used",
+      "body": "This travel system is absolutely amazing. The car seat clicks in and out so easily and the stroller folds with one hand which is a lifesaver when you have a baby in the other arm. Used it from day 1 and my son is now 18 months still loving it.",
+      "author": "Sara M.",
+      "date": "2024-11-12",
+      "verified_purchase": true,
+      "helpful_votes": 34
+    },
+    {
+      "id": "r002",
+      "rating": 4,
+      "title": "Great but slightly heavy",
+      "body": "Love the stroller overall. The storage basket is huge, the canopy provides great shade, and it handles well on all surfaces. My only complaint is it's a bit heavy to lift into my car boot. Would still recommend.",
+      "author": "Fatima K.",
+      "date": "2024-10-30",
+      "verified_purchase": true,
+      "helpful_votes": 21
+    },
+    {
+      "id": "r003",
+      "rating": 2,
+      "title": "Car seat straps are a nightmare",
+      "body": "The stroller itself is fine but the car seat straps are so hard to adjust. It took me 20 minutes to figure out and my baby was screaming the whole time. Not intuitive at all. Customer service wasn't helpful either.",
+      "author": "Nour A.",
+      "date": "2024-09-15",
+      "verified_purchase": true,
+      "helpful_votes": 18
+    },
+    {
+      "id": "r004",
+      "rating": 5,
+      "title": "Perfect for Dubai summers",
+      "body": "The extendable UPF 50+ canopy is a game changer here in Dubai. My baby is completely shielded even in peak summer. The ventilation window on top is brilliant. I use this every single day.",
+      "author": "Amira T.",
+      "date": "2024-08-22",
+      "verified_purchase": true,
+      "helpful_votes": 45
+    },
+    {
+      "id": "r005",
+      "rating": 5,
+      "title": "One-hand fold is real and easy",
+      "body": "I was skeptical about the one-hand fold claim but it genuinely works. Takes about 2 seconds once you get the hang of it. The locking mechanism is solid and it doesn't accidentally unfold in my car.",
+      "author": "Layla R.",
+      "date": "2024-12-01",
+      "verified_purchase": true,
+      "helpful_votes": 29
+    },
+    {
+      "id": "r006",
+      "rating": 3,
+      "title": "Wheels get stuck on sand",
+      "body": "Works well on pavements and malls but the wheels get stuck when walking on sand or gravel. If you plan to use it on the beach or outdoor paths this might frustrate you. Fine for city use.",
+      "author": "Hessa B.",
+      "date": "2024-07-18",
+      "verified_purchase": true,
+      "helpful_votes": 12
+    },
+    {
+      "id": "r007",
+      "rating": 5,
+      "title": "Car seat adaptor works perfectly",
+      "body": "The way the infant car seat clicks onto the stroller base is so smooth. No wobbly connection whatsoever. I feel safe every time I transfer my newborn. The click sound gives you confidence it's locked.",
+      "author": "Dana M.",
+      "date": "2024-11-05",
+      "verified_purchase": true,
+      "helpful_votes": 38
+    },
+    {
+      "id": "r008",
+      "rating": 4,
+      "title": "Worth every dirham",
+      "body": "At 1299 AED this is not cheap but the quality justifies the price. The fabric is washable, the frame feels premium, and it's lasted 14 months with zero issues. Consider it an investment.",
+      "author": "Mona S.",
+      "date": "2024-06-10",
+      "verified_purchase": true,
+      "helpful_votes": 27
+    },
+    {
+      "id": "r009",
+      "rating": 1,
+      "title": "Broke after 3 months",
+      "body": "The front wheel started wobbling after 3 months of regular use. Mumzworld replaced it which I appreciated but I expected better durability for this price. The replacement is holding so far but my trust in the product is shaken.",
+      "author": "Rima N.",
+      "date": "2024-05-20",
+      "verified_purchase": true,
+      "helpful_votes": 22
+    },
+    {
+      "id": "r010",
+      "rating": 5,
+      "title": "My twins mum secret weapon",
+      "body": "I bought two of these. Yes, two. They collapse flat for storage which is key when you have limited space. Highly recommend to any mom of multiples who needs reliability and ease of use.",
+      "author": "Rana H.",
+      "date": "2024-04-14",
+      "verified_purchase": true,
+      "helpful_votes": 51
+    },
+    {
+      "id": "r011",
+      "rating": 4,
+      "title": "Smooth ride quality",
+      "body": "The suspension on this thing is impressive. My baby falls asleep within minutes on bumpy roads because the ride is so smooth. The seat recline positions are also very flexible.",
+      "author": "Yara F.",
+      "date": "2024-10-07",
+      "verified_purchase": true,
+      "helpful_votes": 19
+    },
+    {
+      "id": "r012",
+      "rating": 3,
+      "title": "Instructions manual is confusing",
+      "body": "Took me an hour to set this up because the manual is poorly written and the diagrams are tiny. Once assembled it's great but Chicco needs to do better with first-time setup documentation.",
+      "author": "Nadine W.",
+      "date": "2024-09-28",
+      "verified_purchase": true,
+      "helpful_votes": 9
+    },
+    {
+      "id": "r013",
+      "rating": 5,
+      "title": "Best gift for a new mom",
+      "body": "Bought this as a baby shower gift. The mom was shocked at the quality. She messages me every week saying how much she loves it. The gift packaging was also very presentable.",
+      "author": "Sheikha A.",
+      "date": "2024-03-11",
+      "verified_purchase": true,
+      "helpful_votes": 16
+    },
+    {
+      "id": "r014",
+      "rating": 2,
+      "title": "Canopy not large enough for tall babies",
+      "body": "My son is tall for his age and by 12 months the canopy barely covered his head in a reclined position. The UPF rating is great but the coverage becomes inadequate as the child grows. Wish they made it larger.",
+      "author": "Ruba K.",
+      "date": "2024-08-09",
+      "verified_purchase": true,
+      "helpful_votes": 14
+    },
+    {
+      "id": "r015",
+      "rating": 5,
+      "title": "Airport approved carry-on size when folded",
+      "body": "I travel a lot and this folds small enough to gate-check without drama. Airline staff have been impressed by how compact it gets. Never had it damaged either, which I cannot say for other strollers I've owned.",
+      "author": "Lujain S.",
+      "date": "2024-12-15",
+      "verified_purchase": true,
+      "helpful_votes": 44
+    }
+  ]
+}

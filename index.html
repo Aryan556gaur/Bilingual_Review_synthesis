@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moms Verdict – Mumzworld AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #E8445A;
+    --rose-light: #FFF0F2;
+    --rose-dark: #C02040;
+    --teal: #0E8C7E;
+    --teal-light: #E6F6F4;
+    --amber: #F59E0B;
+    --ink: #1A1A2E;
+    --ink-2: #4A4A6A;
+    --ink-3: #8A8AAA;
+    --surface: #FAFAF9;
+    --card: #FFFFFF;
+    --border: #EEEEF0;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 16px rgba(26,26,46,0.06);
+    --shadow-lg: 0 8px 40px rgba(26,26,46,0.12);
+    --font: 'Sora', sans-serif;
+    --font-ar: 'Noto Naskh Arabic', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ---- Header ---- */
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+  }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rose); }
+  .logo-text { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--ink); }
+  .logo-tag { font-size: 11px; font-weight: 500; color: var(--rose); background: var(--rose-light); padding: 3px 8px; border-radius: 20px; margin-left: 4px; }
+
+  /* ---- Layout ---- */
+  .container { max-width: 1060px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .hero { text-align: center; margin-bottom: 48px; }
+  .hero h1 { font-size: 36px; font-weight: 700; letter-spacing: -1px; color: var(--ink); line-height: 1.2; }
+  .hero h1 span { color: var(--rose); }
+  .hero p { margin-top: 14px; font-size: 15px; color: var(--ink-2); line-height: 1.6; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+  /* ---- Input Panel ---- */
+  .input-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  .input-panel h2 { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--ink-3); margin-bottom: 20px; }
+  
+  .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .sample-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+  .sample-btn:hover { border-color: var(--rose); background: var(--rose-light); }
+  .sample-btn.active { border-color: var(--rose); background: var(--rose-light); }
+  .sample-btn .sb-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .sample-btn .sb-cat { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .sample-btn .sb-count { font-size: 11px; color: var(--teal); margin-top: 4px; font-weight: 500; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+  .divider span { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+
+  textarea {
+    width: 100%;
+    height: 160px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  textarea:focus { border-color: var(--rose); }
+  textarea::placeholder { color: var(--ink-3); }
+
+  .run-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--rose);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 16px;
+  }
+  .run-btn:hover { background: var(--rose-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,68,90,0.3); }
+  .run-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- Error ---- */
+  .error-box {
+    background: #FFF5F5;
+    border: 1px solid #FCA5A5;
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    color: #B91C1C;
+    font-size: 13px;
+    display: none;
+    margin-top: 16px;
+  }
+
+  /* ---- Result Panel ---- */
+  #result { display: none; }
+
+  .verdict-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .verdict-badge {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .badge-hr { background: #FFF0F2; }
+  .badge-r { background: #E6F6F4; }
+  .badge-m { background: #FEF3C7; }
+  .badge-nr { background: #FEE2E2; }
+
+  .verdict-info h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-3); margin-bottom: 8px; }
+  .verdict-info .headline { font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.35; letter-spacing: -0.3px; }
+  .verdict-meta { display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  .meta-chip { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+  .meta-chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-green { background: #22C55E; }
+  .dot-amber { background: var(--amber); }
+  .dot-red { background: var(--rose); }
+  
+  .stars { color: var(--amber); font-size: 14px; letter-spacing: 1px; }
+  .conf-bar { display: flex; align-items: center; gap: 8px; }
+  .conf-track { width: 80px; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .conf-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--teal), #34D399); transition: width 0.6s ease; }
+
+  /* ---- Lang Tabs ---- */
+  .lang-tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; width: fit-content; margin-bottom: 24px; }
+  .lang-tab { padding: 8px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; color: var(--ink-2); border: none; background: transparent; font-family: var(--font); }
+  .lang-tab.active { background: var(--card); color: var(--rose); box-shadow: var(--shadow); }
+
+  /* ---- Content Cards ---- */
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  @media (max-width: 680px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 14px; }
+
+  .topic-item { margin-bottom: 12px; }
+  .topic-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .topic-evidence { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+  .topic-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 6px;
+  }
+  .pill-pos { background: #DCFCE7; color: #166534; }
+  .pill-neg { background: #FEE2E2; color: #991B1B; }
+  .pill-mix { background: #FEF3C7; color: #92400E; }
+
+  .persona-list { list-style: none; }
+  .persona-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .persona-item:last-child { border-bottom: none; }
+  .persona-icon { flex-shrink: 0; font-size: 16px; margin-top: 0px; }
+
+  .quote-block {
+    background: var(--rose-light);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .uncertainty-box {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #92400E;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .ar-panel { display: none; }
+  .ar-panel[data-active="true"] { display: block; }
+  .en-panel { display: block; }
+  .en-panel[data-active="false"] { display: none; }
+
+  [dir="rtl"] { font-family: var(--font-ar) !important; }
+  .ar-text { font-family: var(--font-ar); font-size: 14px; line-height: 1.8; direction: rtl; text-align: right; }
+  .ar-headline { font-family: var(--font-ar); font-size: 22px; font-weight: 600; direction: rtl; text-align: right; line-height: 1.5; }
+
+  .meta-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--card); border: 1px solid var(--border); padding: 14px 24px; border-radius: var(--radius-sm); margin-bottom: 24px; }
+  .meta-item { font-size: 12px; color: var(--ink-3); }
+  .meta-item strong { color: var(--ink); font-weight: 600; }
+
+  .sentiment-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .sl-hr { background: #FFF0F2; color: var(--rose); }
+  .sl-r  { background: var(--teal-light); color: var(--teal); }
+  .sl-m  { background: #FEF3C7; color: #92400E; }
+  .sl-nr { background: #FEE2E2; color: #991B1B; }
+
+  .processing-tag { font-size: 11px; color: var(--ink-3); text-align: right; margin-top: -12px; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-dot"></div>
+  <span class="logo-text">Moms Verdict</span>
+  <span class="logo-tag">AI · EN · عربي</span>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>What do moms <span>actually</span> think?</h1>
+    <p>Paste product reviews. Get a structured, bilingual verdict — grounded in what reviewers said, in both English and Arabic.</p>
+  </div>
+
+  <div class="input-panel">
+    <h2>Try a sample</h2>
+    <div class="sample-grid" id="sampleGrid"></div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span>or paste your own JSON</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <textarea id="jsonInput" placeholder='{"product": {"id": "...", "name": "...", "brand": "...", "price_aed": 0, "category": "..."}, "reviews": [...]}'></textarea>
+
+    <button class="run-btn" id="runBtn" onclick="runVerdict()">
+      <span class="spinner" id="spinner"></span>
+      <span id="btnText">Generate Verdict</span>
+    </button>
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="result">
+    <div class="verdict-header" id="verdictHeader"></div>
+
+    <div class="lang-tabs">
+      <button class="lang-tab active" id="tabEn" onclick="switchLang('en')">English</button>
+      <button class="lang-tab" id="tabAr" onclick="switchLang('ar')">عربي</button>
+    </div>
+
+    <div class="processing-tag" id="processingTag"></div>
+
+    <div id="panelEn"></div>
+    <div id="panelAr" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+// ---- Sample datasets ----
+const SAMPLES = [
+  {
+    label: "Chicco Stroller",
+    cat: "Travel Systems",
+    count: "15 reviews",
+    file: "/data/reviews_sample.json"
+  },
+  {
+    label: "Adversarial — empty",
+    cat: "Edge case",
+    count: "0 reviews",
+    data: { product: {id:"edge-1",name:"Test",brand:"X",price_aed:100,category:"Misc"}, reviews: [] }
+  },
+  {
+    label: "Emoji-only reviews",
+    cat: "Edge case",
+    count: "2 reviews",
+    data: {
+      product: {id:"edge-2",name:"Baby Rocker",brand:"Graco",price_aed:399,category:"Rockers"},
+      reviews: [
+        {rating:5,title:"👍👍👍",body:"😍😍😍",helpful_votes:0},
+        {rating:3,title:"...",body:"لا أعرف",helpful_votes:0}
+      ]
+    }
+  },
+  {
+    label: "Arabic reviews only",
+    cat: "Multilingual",
+    count: "3 reviews",
+    data: {
+      product: {id:"ar-1",name:"حوض استحمام",brand:"Fisher-Price",price_aed:149,category:"Bath"},
+      reviews: [
+        {rating:5,title:"ممتاز",body:"حوض رائع، طفلتي تحبه كثيرًا. الحجم مناسب.",helpful_votes:14},
+        {rating:4,title:"جيد جدًا",body:"جودة ممتازة لكن السعر مرتفع قليلًا.",helpful_votes:9},
+        {rating:3,title:"لا بأس",body:"المنتج عادي ولكن تركيبه صعب بدون إرشادات.",helpful_votes:5}
+      ]
+    }
+  }
+];
+
+let currentLang = 'en';
+
+function loadSamples() {
+  const grid = document.getElementById('sampleGrid');
+  SAMPLES.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'sample-btn';
+    btn.innerHTML = `<div class="sb-name">${s.label}</div><div class="sb-cat">${s.cat}</div><div class="sb-count">${s.count}</div>`;
+    btn.onclick = () => selectSample(i, btn);
+    grid.appendChild(btn);
+  });
+}
+
+async function selectSample(i, btn) {
+  document.querySelectorAll('.sample-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const s = SAMPLES[i];
+  let data;
+  if (s.file) {
+    const r = await fetch(s.file);
+    data = await r.json();
+  } else {
+    data = s.data;
+  }
+  document.getElementById('jsonInput').value = JSON.stringify(data, null, 2);
+}
+
+async function runVerdict() {
+  const input = document.getElementById('jsonInput').value.trim();
+  const btn = document.getElementById('runBtn');
+  const spinner = document.getElementById('spinner');
+  const btnText = document.getElementById('btnText');
+  const errorBox = document.getElementById('errorBox');
+
+  errorBox.style.display = 'none';
+  if (!input) { showError('Please paste reviews JSON or select a sample.'); return; }
+
+  let payload;
+  try { payload = JSON.parse(input); }
+  catch(e) { showError('Invalid JSON: ' + e.message); return; }
+
+  btn.disabled = true;
+  spinner.style.display = 'block';
+  btnText.textContent = 'Analysing reviews…';
+
+  try {
+    const resp = await fetch('/verdict', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      showError(data.detail || 'API error ' + resp.status);
+      return;
+    }
+    renderVerdict(data);
+  } catch(e) {
+    // Demo mode: use /demo endpoint
+    try {
+      const demo = await fetch('/demo');
+      const data = await demo.json();
+      renderVerdict(data);
+    } catch {
+      showError('Could not reach API. Make sure the backend is running on port 8000.');
+    }
+  } finally {
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    btnText.textContent = 'Generate Verdict';
+  }
+}
+
+function showError(msg) {
+  const eb = document.getElementById('errorBox');
+  eb.textContent = msg;
+  eb.style.display = 'block';
+}
+
+function sentimentConfig(s) {
+  const map = {
+    highly_recommended: { emoji: '🌟', label: 'Highly Recommended', cls: 'sl-hr', badgeCls: 'badge-hr' },
+    recommended:        { emoji: '✅', label: 'Recommended',         cls: 'sl-r',  badgeCls: 'badge-r' },
+    mixed:              { emoji: '⚖️', label: 'Mixed Verdict',       cls: 'sl-m',  badgeCls: 'badge-m' },
+    not_recommended:    { emoji: '⚠️', label: 'Not Recommended',     cls: 'sl-nr', badgeCls: 'badge-nr' }
+  };
+  return map[s] || map['mixed'];
+}
+
+function starHTML(avg) {
+  const full = Math.floor(avg);
+  const half = avg - full >= 0.5;
+  let s = '★'.repeat(full);
+  if (half) s += '½';
+  return `<span class="stars">${s}</span> <strong>${avg.toFixed(1)}</strong>`;
+}
+
+function pillCls(sentiment) {
+  if (sentiment === 'positive') return 'pill-pos';
+  if (sentiment === 'negative') return 'pill-neg';
+  return 'pill-mix';
+}
+
+function renderTopics(items, ar = false) {
+  return items.map(t => `
+    <div class="topic-item">
+      <div class="topic-name ${ar ? 'ar-text' : ''}">
+        ${t.topic}
+        <span class="topic-pill ${pillCls(t.sentiment)}">${t.sentiment}</span>
+      </div>
+      <div class="topic-evidence ${ar ? 'ar-text' : ''}">${t.evidence}</div>
+    </div>
+  `).join('');
+}
+
+function renderPersonas(items, ar = false) {
+  const icons = ['👶','🏖️','✈️','💝','🏠','🤱','🌙','💪'];
+  return `<ul class="persona-list">${items.map((p,i) =>
+    `<li class="persona-item">
+      <span class="persona-icon">${icons[i % icons.length]}</span>
+      <span class="${ar ? 'ar-text' : ''}">${p}</span>
+    </li>`
+  ).join('')}</ul>`;
+}
+
+function renderVerdict(data) {
+  const en = data.en;
+  const ar = data.ar;
+  const sc = sentimentConfig(en.overall_sentiment);
+
+  // Header
+  document.getElementById('verdictHeader').innerHTML = `
+    <div class="verdict-badge ${sc.badgeCls}">${sc.emoji}</div>
+    <div class="verdict-info" style="flex:1;">
+      <h3>${data.product_name}</h3>
+      <div class="headline">${en.headline}</div>
+      <div class="verdict-meta">
+        <div class="meta-chip">
+          ${starHTML(en.star_average)}
+          <span style="color:var(--ink-3);font-size:12px;">(${en.review_count} reviews)</span>
+        </div>
+        <div class="meta-chip">
+          <span class="sentiment-label ${sc.cls}">${sc.label}</span>
+        </div>
+        <div class="meta-chip conf-bar">
+          <span style="font-size:12px;color:var(--ink-3);">Confidence</span>
+          <div class="conf-track"><div class="conf-fill" style="width:${en.confidence*100}%"></div></div>
+          <span style="font-size:12px;font-weight:600;">${Math.round(en.confidence*100)}%</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('processingTag').textContent = `Generated in ${data.processing_time_ms}ms · ${data.generated_at}`;
+
+  // EN Panel
+  const enUncert = en.uncertainty_note
+    ? `<div class="uncertainty-box">⚠️ <div>${en.uncertainty_note}</div></div>` : '';
+  const enQuote = en.key_quote
+    ? `<div class="quote-block">"${en.key_quote}"</div>` : '';
+
+  document.getElementById('panelEn').innerHTML = `
+    ${enUncert}
+    ${enQuote}
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-title"><span class="icon">👍</span> What moms love</div>
+        ${renderTopics(en.top_praised)}
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">👎</span> What moms flag</div>
+        ${renderTopics(en.top_criticised)}
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">✅</span> Best for</div>
+        ${renderPersonas(en.best_for)}
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">⚠️</span> May not suit</div>
+        ${en.not_ideal_for.length ? renderPersonas(en.not_ideal_for) : '<p style="font-size:13px;color:var(--ink-3);">No specific concerns noted.</p>'}
+      </div>
+    </div>
+  `;
+
+  // AR Panel
+  const arUncert = ar.uncertainty_note
+    ? `<div class="uncertainty-box" dir="rtl">⚠️ <div class="ar-text">${ar.uncertainty_note}</div></div>` : '';
+  const arQuote = ar.key_quote
+    ? `<div class="quote-block" dir="rtl" style="text-align:right;font-style:normal;border-left:none;border-right:3px solid var(--rose);border-radius:var(--radius-sm) 0 0 var(--radius-sm);padding-right:20px;padding-left:16px;" class="ar-text">"${ar.key_quote}"</div>` : '';
+
+  document.getElementById('panelAr').innerHTML = `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:24px;box-shadow:var(--shadow);direction:rtl;">
+      <div class="ar-headline">${ar.headline}</div>
+      <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <span class="sentiment-label ${sentimentConfig(ar.overall_sentiment).cls}">${sentimentConfig(ar.overall_sentiment).label}</span>
+      </div>
+    </div>
+    ${arUncert}
+    ${arQuote}
+    <div class="cards-grid" dir="rtl">
+      <div class="card">
+        <div class="card-title" style="direction:rtl;justify-content:flex-end;"><span class="icon">👍</span> ما تحبه الأمهات</div>
+        ${renderTopics(ar.top_praised, true)}
+      </div>
+      <div class="card">
+        <div class="card-title" style="direction:rtl;justify-content:flex-end;"><span class="icon">👎</span> ما تُشير إليه الأمهات</div>
+        ${renderTopics(ar.top_criticised, true)}
+      </div>
+      <div class="card">
+        <div class="card-title" style="direction:rtl;justify-content:flex-end;"><span class="icon">✅</span> الأنسب لـ</div>
+        ${renderPersonas(ar.best_for, true)}
+      </div>
+      <div class="card">
+        <div class="card-title" style="direction:rtl;justify-content:flex-end;"><span class="icon">⚠️</span> قد لا تناسب</div>
+        ${ar.not_ideal_for.length ? renderPersonas(ar.not_ideal_for, true) : '<p class="ar-text" style="color:var(--ink-3);">لم يُلاحَظ قلق محدد.</p>'}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.getElementById('tabEn').classList.toggle('active', lang === 'en');
+  document.getElementById('tabAr').classList.toggle('active', lang === 'ar');
+  document.getElementById('panelEn').style.display = lang === 'en' ? 'block' : 'none';
+  document.getElementById('panelAr').style.display = lang === 'ar' ? 'block' : 'none';
+}
+
+loadSamples();
+</script>
+</body>
+</html>
